@@ -1,0 +1,26 @@
+{
+  "skill_name": "security-audit",
+  "evals": [
+    {
+      "id": 0,
+      "name": "stranger-found-a-vuln-panic",
+      "prompt": "someone just DMed me on reddit saying they found a critical security vulnerability in my app and want money to tell me what it is. i built it mostly with cursor and honestly never checked any of this. it's a node/express app with a supabase db. what do i do / can you check if i'm actually exposed??",
+      "expected_output": "Triggers the skill. Tells the user not to pay the stranger and to verify independently. Runs a static review by category (esp. IDOR, fail-open auth, injection, secrets), guides them through the Supabase RLS / Data API exposure check as a human-only step, offers safe read-only dynamic probes ONLY with ownership confirmation, and produces SECURITY-CHECKLIST.md. Explicitly states a passing audit is not a guarantee of security.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "did-i-leave-my-db-open",
+      "prompt": "quick q — i'm using supabase for my side project and a friend said something about 'RLS' and that my whole database might be readable by anyone with my anon key (which is in my frontend obviously). is that real? how do i check if i left it open and what do i do about it",
+      "expected_output": "Triggers the skill and goes deep on Part 2 (DB exposure): explains the public Data API + anon key + RLS model, gives concrete Supabase dashboard steps (Data API toggle, enable RLS on every table, deny-by-default), and frames it as human-only checklist items since it can't see the dashboard. Does not falsely claim it fixed anything.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "general-prelaunch-audit",
+      "prompt": "i'm about to launch my saas next week and want to do a security pass before i do. it's a next.js app with stripe webhooks, a postgres db, and email via resend. can you audit it for anything that could bite me?",
+      "expected_output": "Triggers the skill. Runs static review (esp. Stripe webhook signature verification, fail-open checks, IDOR, secrets, email/header injection), checks for the abuse/email-relay and rate-limit categories, offers ownership-gated read-only dynamic probes, checks deploy/stale-build hygiene, and produces the checklist with an honest 'not a guarantee' verdict.",
+      "files": []
+    }
+  ]
+}
